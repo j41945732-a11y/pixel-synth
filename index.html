@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08080f">
+<title>픽셀 신스 PIXEL SYNTH · 8비트 비트 메이커</title>
+<meta name="description" content="16스텝 드럼·베이스 시퀀서, 터치 피아노, 이펙트, WAV 내보내기까지 — 브라우저에서 바로 만드는 8비트·로파이 비트 메이커.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2308080f'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%237cffb2'/%3E%3Crect x='6' y='2' width='2' height='2' fill='%237cffb2'/%3E%3Crect x='10' y='2' width='2' height='2' fill='%237cffb2'/%3E%3Crect x='2' y='6' width='2' height='2' fill='%23ff5ea8'/%3E%3Crect x='10' y='6' width='2' height='2' fill='%237cffb2'/%3E%3Crect x='2' y='10' width='2' height='2' fill='%237cffb2'/%3E%3Crect x='10' y='10' width='2' height='2' fill='%237cffb2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="crt" aria-hidden="true"></div>
+
+<header class="hdr">
+  <div class="hdr-left">
+    <canvas id="logo" width="64" height="64" aria-hidden="true"></canvas>
+    <div class="brand">
+      <h1>PIXEL<span>SYNTH</span></h1>
+      <p class="sub">픽셀 신스 · 8비트 비트 머신</p>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <span class="led" id="audioLed" aria-label="오디오 대기"></span>
+    <button id="helpBtn" class="icon-btn" aria-label="도움말">?</button>
+  </div>
+</header>
+
+<section class="viz-wrap" id="vizWrap">
+  <canvas id="viz"></canvas>
+  <div class="viz-hud">
+    <span class="viz-tag" id="vizTag">◉ OSCILLOSCOPE</span>
+    <span class="viz-info" id="vizInfo">96 BPM · A 단조</span>
+  </div>
+  <div class="viz-meter"><i id="peakBar"></i></div>
+</section>
+
+<main class="layout">
+
+  <!-- ================= 시퀀서 ================= -->
+  <section id="panel-seq" class="panel active">
+    <div class="card transport">
+      <button id="playBtn" class="play" aria-label="재생" aria-pressed="false">
+        <span id="playIcon" class="play-icon">▶</span>
+      </button>
+      <div class="trows">
+        <div class="trow bpmrow">
+          <span class="tag">BPM</span>
+          <button class="mini" id="bpmMinus" aria-label="BPM 내리기">−</button>
+          <b id="bpmValue" class="bpmval">96</b>
+          <button class="mini" id="bpmPlus" aria-label="BPM 올리기">+</button>
+          <button class="mini tapbtn" id="tapBtn">TAP</button>
+          <input id="bpmSlider" class="slider" type="range" min="60" max="180" step="1" value="96" aria-label="BPM">
+        </div>
+        <div class="trow">
+          <span class="tag">SWING</span>
+          <input id="swingSlider" class="slider" type="range" min="0" max="60" step="1" value="12" aria-label="스윙">
+          <b id="swingValue" class="val">12%</b>
+        </div>
+        <div class="trow">
+          <span class="tag">VOL</span>
+          <input id="volSlider" class="slider" type="range" min="0" max="100" step="1" value="80" aria-label="볼륨">
+          <b id="volValue" class="val">80%</b>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>프리셋 비트</h2>
+        <span class="hint" id="presetName">로파이 칠</span>
+      </div>
+      <div class="preset-row">
+        <button class="chip" data-preset="lofi">🛋 로파이 칠</button>
+        <button class="chip" data-preset="chip">🎮 8비트 칩튠</button>
+        <button class="chip" data-preset="trap">🔥 트랩</button>
+        <button class="chip" data-preset="house">🪩 하우스</button>
+      </div>
+      <div class="preset-row subrow">
+        <button class="ghost" id="randomBtn">🎲 랜덤</button>
+        <button class="ghost" id="clearBtn">🧹 비우기</button>
+        <div class="scale-pick">
+          <span class="tag">KEY</span>
+          <select id="rootSel" aria-label="근음"></select>
+          <select id="scaleSel" aria-label="음계"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card lanes-card">
+      <div class="card-head">
+        <h2>16스텝 시퀀서</h2>
+        <span class="hint" id="laneHint">셀을 눌러 찍고, 다시 눌러 지워요</span>
+      </div>
+      <div id="lanes" class="lanes"></div>
+      <div class="lane-foot">
+        <span class="dot kick"></span>킥
+        <span class="dot snare"></span>스네어
+        <span class="dot hat"></span>하이햇
+        <span class="dot clap"></span>클랩
+        <span class="dot bass"></span>베이스
+        <span class="dot lead"></span>리드
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 연주 ================= -->
+  <section id="panel-play" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <h2>터치 피아노</h2>
+        <div class="oct">
+          <button class="mini" id="octDown" aria-label="옥타브 내리기">−</button>
+          <span id="octLabel">C4–C5</span>
+          <button class="mini" id="octUp" aria-label="옥타브 올리기">+</button>
+        </div>
+      </div>
+      <div class="keys" id="keys"></div>
+      <p class="hint" id="scaleHint">A 단조 · 스케일 음은 민트색으로 표시돼요</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>음색</h2>
+        <span class="hint" id="timbreName">8비트 사각</span>
+      </div>
+      <div class="timbre-row" id="timbreRow">
+        <button class="chip" data-timbre="square8">▣ 8비트 사각</button>
+        <button class="chip" data-timbre="saw">◤ 레트로 톱니</button>
+        <button class="chip" data-timbre="tri">▲ 로파이 삼각</button>
+        <button class="chip" data-timbre="bell">✧ FM 벨</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>이펙트</h2>
+        <div class="viz-toggle" id="vizToggle">
+          <button data-viz="wave" class="active">파형</button>
+          <button data-viz="bars">스펙트럼</button>
+        </div>
+      </div>
+      <div class="knobs" id="knobs">
+        <button class="knob" data-knob="filter" aria-label="로우패스 필터">
+          <span class="dial"></span><span class="klabel">컷오프</span><b class="kval">3.2k</b>
+        </button>
+        <button class="knob" data-knob="delay" aria-label="딜레이">
+          <span class="dial"></span><span class="klabel">딜레이</span><b class="kval">25%</b>
+        </button>
+        <button class="knob" data-knob="reverb" aria-label="리버브">
+          <span class="dial"></span><span class="klabel">리버브</span><b class="kval">22%</b>
+        </button>
+      </div>
+      <p class="hint">노브를 위아래로 끌어 조절 · 두 번 탭하면 기본값</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>드럼 패드</h2>
+        <span class="hint">두드려서 연주</span>
+      </div>
+      <div class="pads" id="pads"></div>
+    </div>
+  </section>
+
+  <!-- ================= 저장/내보내기 ================= -->
+  <section id="panel-save" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <h2>내 루프 저장</h2>
+        <span class="hint" id="saveHint">자동 저장 켜짐</span>
+      </div>
+      <div class="slots" id="slots"></div>
+      <p class="hint">슬롯은 이 기기 브라우저에 저장돼요 (localStorage)</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>WAV 내보내기</h2>
+        <span class="hint">4마디 렌더</span>
+      </div>
+      <button id="wavBtn" class="primary wide">⬇ WAV 파일 만들기</button>
+      <p class="hint" id="wavInfo">OfflineAudioContext로 실제 오디오를 렌더링해 파일로 저장합니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>JSON 공유</h2>
+        <span class="hint">패턴 백업</span>
+      </div>
+      <textarea id="jsonBox" spellcheck="false" rows="6" aria-label="패턴 JSON"></textarea>
+      <div class="btnrow">
+        <button id="jsonCopy" class="ghost">복사</button>
+        <button id="jsonDownload" class="ghost">파일 저장</button>
+        <button id="jsonLoad" class="ghost">불러오기</button>
+        <label class="filebtn ghost">파일 선택<input type="file" id="jsonFile" accept="application/json,.json" hidden></label>
+      </div>
+    </div>
+
+    <div class="card about">
+      <p class="hint">PIXEL SYNTH · 모든 소리는 브라우저에서 Web Audio API로 즉석 합성됩니다. 외부 파일·CDN 없이 동작해요.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="화면 전환">
+  <button data-tab="seq" class="active" role="tab" aria-selected="true"><span>🥁</span>시퀀서</button>
+  <button data-tab="play" role="tab" aria-selected="false"><span>🎹</span>연주</button>
+  <button data-tab="save" role="tab" aria-selected="false"><span>💾</span>저장</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="helpModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="card-head">
+      <h2>픽셀 신스 사용법</h2>
+      <button class="icon-btn" id="helpClose" aria-label="닫기">✕</button>
+    </div>
+    <ol class="help-list">
+      <li><b>▶ 버튼</b>을 누르면 루프가 재생돼요. 처음 누를 때 오디오가 켜집니다.</li>
+      <li><b>시퀀서</b>에서 칸을 눌러 비트를 찍으세요. 드럼은 바로 소리가 나고, 베이스·리드는 아래 음 버튼으로 음정을 바꿀 수 있어요.</li>
+      <li><b>프리셋</b> 4종을 눌러 바로 시작하고, 🎲 랜덤으로 새 아이디어를 뽑아 보세요.</li>
+      <li><b>연주</b> 탭에서 피아노를 치고 음색·필터·딜레이·리버브를 조절하세요.</li>
+      <li><b>저장</b> 탭에서 슬롯에 보관하고, <b>WAV</b>로 내려 폰에 저장하거나 공유하세요.</li>
+      <li>데스크톱에선 <b>스페이스</b>로 재생/정지, 키보드 <b>A–K</b>로 피아노를 칠 수 있어요.</li>
+    </ol>
+  </div>
+</div>
+
+<footer class="foot">made for 강석 · PIXEL SYNTH v1.0</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
