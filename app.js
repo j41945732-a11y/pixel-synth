@@ -534,6 +534,13 @@ function updateTransport(){
   btn.setAttribute('aria-pressed', live.playing ? 'true' : 'false');
   btn.setAttribute('aria-label', live.playing ? '정지' : '재생');
   icon.textContent = live.playing ? '■' : '▶';
+  const mini = $('#playMini');
+  if(mini){
+    mini.classList.toggle('playing', live.playing);
+    mini.setAttribute('aria-pressed', live.playing ? 'true' : 'false');
+    mini.setAttribute('aria-label', live.playing ? '정지' : '재생');
+    mini.textContent = live.playing ? '■' : '▶';
+  }
 }
 function setActiveStep(s){
   if(live.uiStep === s) return;
@@ -1396,6 +1403,7 @@ function applyAllAudio(){
 /* ---------------- 13. 이벤트 바인딩 ---------------- */
 function bind(){
   $('#playBtn').addEventListener('click', togglePlay);
+  $('#playMini').addEventListener('click', togglePlay);
 
   $('#bpmSlider').addEventListener('input', e => setBpm(e.target.value));
   $('#bpmMinus').addEventListener('click', () => setBpm(state.bpm - 2));

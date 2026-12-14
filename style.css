@@ -65,6 +65,8 @@ select,textarea,input{font-family:inherit}
   box-shadow:0 2px 0 #05050b;
 }
 .icon-btn:active{transform:translateY(1px);box-shadow:none}
+.play-mini{width:34px;height:30px;border-color:#2c6b4c;color:var(--mint);font-size:12px;background:linear-gradient(180deg,#163526,#0f2419)}
+.play-mini.playing{border-color:#8a2450;color:#ffd0e2;background:linear-gradient(180deg,#451128,#2c0a18);box-shadow:0 0 14px rgba(255,94,168,.35)}
 
 /* ---------- visualizer ---------- */
 .viz-wrap{
@@ -232,7 +234,7 @@ select{
 }
 .keys .white.inscale{background:linear-gradient(180deg,#fbfffd,#e2f4ea)}
 .keys .white.inscale::after{content:"";position:absolute;left:50%;bottom:24px;width:5px;height:5px;border-radius:1px;background:#2fc98a;transform:translateX(-50%)}
-.keys .white.on{background:linear-gradient(180deg,#c9ffe2,#63e8a3);box-shadow:0 0 18px rgba(124,255,178,.65),inset 0 -4px 0 rgba(0,60,30,.2)}
+.keys .white.on{background:linear-gradient(180deg,#a9ffd0,#42dd8b);box-shadow:0 0 22px rgba(124,255,178,.8),inset 0 -6px 0 rgba(0,60,30,.28),inset 0 0 0 2px rgba(255,255,255,.55)}
 .keys .black{
   position:absolute;top:0;height:62%;border:2px solid #05050b;border-radius:0 0 5px 5px;z-index:3;
   background:linear-gradient(180deg,#33334f,#101020);box-shadow:inset 0 -5px 0 rgba(0,0,0,.5),0 2px 0 #05050b;

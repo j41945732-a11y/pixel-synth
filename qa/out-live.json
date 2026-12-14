@@ -1,0 +1,144 @@
+{
+  "url": "https://j41945732-a11y.github.io/pixel-synth/",
+  "title": "픽셀 신스 PIXEL SYNTH · 8비트 비트 메이커",
+  "viewport": [
+    390,
+    844
+  ],
+  "lanes": 6,
+  "cells": 96,
+  "initial": {
+    "preset": "lofi",
+    "bpm": "78",
+    "key": "78 BPM · A 단조"
+  },
+  "audio": {
+    "state": "running",
+    "sampleRate": 44100,
+    "currentTime": 2.040453514739229
+  },
+  "peak_overall": 1,
+  "rms": 0.0831,
+  "playing": true,
+  "now_cells": 6,
+  "step_progress": {
+    "s1": 9,
+    "s2": 12,
+    "advanced": true
+  },
+  "play_btn_state": [
+    true,
+    "true",
+    "■"
+  ],
+  "stopped": true,
+  "now_after_stop": 0,
+  "solo_peaks": {
+    "kick": 0.7109,
+    "snare": 0.3906,
+    "hat": 0.3984,
+    "clap": 0.4297,
+    "bass": 0.7031,
+    "lead": 0.625
+  },
+  "presets": {
+    "chip": {
+      "bpm": "138",
+      "active": true,
+      "kick": 5,
+      "bass": 8,
+      "key": "138 BPM · C 장조"
+    },
+    "trap": {
+      "bpm": "142",
+      "active": true,
+      "kick": 4,
+      "bass": 4,
+      "key": "142 BPM · A 단조"
+    },
+    "house": {
+      "bpm": "124",
+      "active": true,
+      "kick": 4,
+      "bass": 4,
+      "key": "124 BPM · C 도리안"
+    },
+    "lofi": {
+      "bpm": "78",
+      "active": true,
+      "kick": 5,
+      "bass": 5,
+      "key": "78 BPM · A 단조"
+    }
+  },
+  "drum_toggle": {
+    "before": 0,
+    "after": 1,
+    "back": 0,
+    "on_cells": 6
+  },
+  "bass_edit": {
+    "on": 43,
+    "after_note": 40,
+    "cell": "E2"
+  },
+  "bass_off": null,
+  "random": 11,
+  "cleared": true,
+  "play_panel": true,
+  "piano": {
+    "on": 1,
+    "peak": 0.2188,
+    "off": 0
+  },
+  "timbre": "square8",
+  "knobs": {
+    "filter": [
+      3200,
+      12000
+    ],
+    "delay": [
+      0.25,
+      0.3666666666666667
+    ],
+    "labels": [
+      "12.0k",
+      "37%",
+      "22%"
+    ]
+  },
+  "viz": "▤ SPECTRUM",
+  "pads": 8,
+  "slot_saved": "78 BPM · 18비트 · 12.15 02:23",
+  "bpm_changed": 150,
+  "slot_loaded_bpm": 78,
+  "after_reload": {
+    "bpm": 78,
+    "slots": 1,
+    "bass_notes": 5,
+    "kick": 5
+  },
+  "wav_name": "pixel-synth-78bpm-4bar.wav",
+  "wav_size": 2643876,
+  "wav": {
+    "channels": 2,
+    "rate": 44100,
+    "bits": 16,
+    "frames": 660958,
+    "seconds": 14.99,
+    "peak": 24141,
+    "clipped_samples": 0,
+    "loud_ratio": 0.744
+  },
+  "wav_info": "✅ pixel-synth-78bpm-4bar.wav (2582 KB · 15.0초) — 다운로드 폴더를 확인하세요",
+  "json_bytes": 1836,
+  "json_import_bpm": 111,
+  "json_ok": true,
+  "desktop": {
+    "layout": "grid",
+    "tabbar": "none",
+    "panels_visible": 3,
+    "cell_w": 34
+  },
+  "errors": []
+}
