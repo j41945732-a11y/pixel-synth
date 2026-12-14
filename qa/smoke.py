@@ -74,7 +74,7 @@ def main():
         STAGE["v"] = "solo"
         def set_mutes(only):
             for lane in LANES:
-                btn = page.query_selector(f'.mute[data-mute="{lane}"]')
+                btn = page.query_selector(f'.lane-label[data-mute="{lane}"]')
                 muted = page.evaluate(f"PS.state.mute['{lane}']")
                 want = lane != only
                 if muted != want:
@@ -94,7 +94,7 @@ def main():
         r["solo_peaks"] = solo
         for lane in LANES:  # unmute all
             if page.evaluate(f"PS.state.mute['{lane}']"):
-                page.query_selector(f'.mute[data-mute="{lane}"]').click()
+                page.query_selector(f'.lane-label[data-mute="{lane}"]').click()
                 page.wait_for_timeout(30)
         page.click("#playBtn"); page.wait_for_timeout(200)
 

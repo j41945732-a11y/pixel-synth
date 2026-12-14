@@ -15,15 +15,15 @@
   "audio": {
     "state": "running",
     "sampleRate": 44100,
-    "currentTime": 2.040453514739229
+    "currentTime": 2.020136054421769
   },
   "peak_overall": 1,
-  "rms": 0.0831,
+  "rms": 0.0984,
   "playing": true,
   "now_cells": 6,
   "step_progress": {
     "s1": 9,
-    "s2": 12,
+    "s2": 11,
     "advanced": true
   },
   "play_btn_state": [
@@ -34,12 +34,12 @@
   "stopped": true,
   "now_after_stop": 0,
   "solo_peaks": {
-    "kick": 0.7109,
-    "snare": 0.3906,
-    "hat": 0.3984,
-    "clap": 0.4297,
-    "bass": 0.7031,
-    "lead": 0.625
+    "kick": 0.6797,
+    "snare": 0.3984,
+    "hat": 0.3672,
+    "clap": 0.4453,
+    "bass": 0.7188,
+    "lead": 0.6172
   },
   "presets": {
     "chip": {
@@ -83,12 +83,12 @@
     "cell": "E2"
   },
   "bass_off": null,
-  "random": 11,
+  "random": 6,
   "cleared": true,
   "play_panel": true,
   "piano": {
     "on": 1,
-    "peak": 0.2188,
+    "peak": 0.2266,
     "off": 0
   },
   "timbre": "square8",
@@ -109,7 +109,7 @@
   },
   "viz": "▤ SPECTRUM",
   "pads": 8,
-  "slot_saved": "78 BPM · 18비트 · 12.15 02:23",
+  "slot_saved": "78 BPM · 18비트 · 12.15 02:27",
   "bpm_changed": 150,
   "slot_loaded_bpm": 78,
   "after_reload": {
@@ -126,9 +126,9 @@
     "bits": 16,
     "frames": 660958,
     "seconds": 14.99,
-    "peak": 24141,
+    "peak": 24778,
     "clipped_samples": 0,
-    "loud_ratio": 0.744
+    "loud_ratio": 0.739
   },
   "wav_info": "✅ pixel-synth-78bpm-4bar.wav (2582 KB · 15.0초) — 다운로드 폴더를 확인하세요",
   "json_bytes": 1836,

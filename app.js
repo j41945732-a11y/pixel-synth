@@ -581,23 +581,17 @@ function buildLanes(){
     lane.className = 'lane ' + def.id;
     lane.dataset.lane = def.id;
 
-    const lab = document.createElement('div');
+    const lab = document.createElement('button');
     lab.className = 'lane-label';
-    const mute = document.createElement('button');
-    mute.className = 'mute';
-    mute.dataset.mute = def.id;
-    mute.textContent = 'M';
-    mute.setAttribute('aria-label', def.label + ' 음소거');
-    mute.addEventListener('click', ev => {
-      ev.stopPropagation();
+    lab.dataset.mute = def.id;
+    lab.setAttribute('aria-label', def.label + ' 트랙 음소거');
+    lab.setAttribute('aria-pressed', 'false');
+    lab.innerHTML = `<span class="mled"></span><span class="nm">${def.label}</span>`;
+    lab.addEventListener('click', () => {
       state.mute[def.id] = !state.mute[def.id];
       paintMutes(); autosave();
       toast(state.mute[def.id] ? def.label + ' 음소거' : def.label + ' 소리 켜짐');
     });
-    const nm = document.createElement('span');
-    nm.className = 'nm';
-    nm.textContent = def.label;
-    lab.append(mute, nm);
     lane.appendChild(lab);
 
     for(let i = 0; i < STEPS; i++){
@@ -714,10 +708,15 @@ function paintLanes(){
   paintMutes();
 }
 function paintMutes(){
-  $$('.mute').forEach(m => {
-    const id = m.dataset.mute;
-    m.classList.toggle('m', !!state.mute[id]);
-    m.closest('.lane').classList.toggle('is-muted', !!state.mute[id]);
+  $$('.lane').forEach(l => {
+    const id = l.dataset.lane;
+    const m = !!state.mute[id];
+    l.classList.toggle('is-muted', m);
+    const lab = l.querySelector('.lane-label');
+    if(lab){
+      lab.classList.toggle('m', m);
+      lab.setAttribute('aria-pressed', m ? 'true' : 'false');
+    }
   });
 }
 function paintPresets(){
