@@ -362,6 +362,12 @@ textarea#jsonBox{
 .help-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:12px;color:#c9cdf0;line-height:1.5}
 .help-list b{color:var(--mint)}
 .foot{text-align:center;font-family:var(--mono);font-size:9px;color:#4d5175;padding:0 0 90px;letter-spacing:.08em}
+/* site footer · 허브 링크 + 하단 수익화 슬롯 */
+.site-foot{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--sans);letter-spacing:normal;font-size:11px}
+.hub-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line2);color:var(--ink);font-size:12.5px;font-weight:700;text-decoration:none;transition:border-color .15s,color .15s}
+.hub-link:hover,.hub-link:focus-visible{border-color:var(--mint);color:var(--mint)}
+.ad-slot{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;max-width:520px;min-height:44px;padding:8px 12px;border:1px dashed var(--line2);border-radius:12px;background:var(--card);color:var(--dim);font-size:11px}
+.ad-tag{font-size:8.5px;font-weight:800;letter-spacing:.08em;line-height:1;padding:3px 5px;border-radius:5px;background:rgba(124,255,178,.14);color:var(--mint)}
 
 /* ---------- desktop ---------- */
 @media (min-width:1000px){
